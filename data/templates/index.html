@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block body %}
+{% if error %}<div class="err"><b>Input problem:</b> {{ error }}</div>{% endif %}
+
+<div class="card">
+  <h2>Check a payment</h2>
+  <p class="muted">Enter the payment details. The model gives a fraud probability and a decision.
+     Every check is saved ({{ total }} so far).</p>
+  <p>
+    <a class="btn alt" href="{{ url_for('index', example='normal') }}">Load normal example</a>
+    <a class="btn alt" href="{{ url_for('index', example='fraud') }}">Load suspicious example</a>
+  </p>
+  <form method="post">
+    <div class="grid">
+      <div><label>Booking reference (optional)</label>
+        <input name="booking_ref" maxlength="20" value="{{ values.get('booking_ref','') }}"></div>
+      <div><label>Service</label>
+        <select name="service_id">{% for sid, name in services %}
+          <option value="{{ sid }}" {{ 'selected' if values.get('service_id')==sid }}>{{ name }}</option>{% endfor %}
+        </select></div>
+      <div><label>Quoted price (PKR)</label>
+        <input name="quoted_price_pkr" inputmode="decimal" value="{{ values.get('quoted_price_pkr','') }}"></div>
+      <div><label>Amount charged (PKR)</label>
+        <input name="amount_pkr" inputmode="decimal" value="{{ values.get('amount_pkr','') }}"></div>
+      <div><label>Payment method</label>
+        <select name="method">{% for m in methods %}
+          <option {{ 'selected' if values.get('method')==m }}>{{ m }}</option>{% endfor %}</select></div>
+      <div><label>Booking channel</label>
+        <select name="channel">{% for c in channels %}
+          <option {{ 'selected' if values.get('channel')==c }}>{{ c }}</option>{% endfor %}</select></div>
+      <div><label>Hour of payment (0-23)</label>
+        <input name="paid_hour" inputmode="numeric" value="{{ values.get('paid_hour','') }}"></div>
+      <div><label>Hours since booking</label>
+        <input name="lead_hours" inputmode="decimal" value="{{ values.get('lead_hours','') }}"></div>
+    </div>
+    <p><button type="submit">Check payment</button></p>
+  </form>
+</div>
+
+{% if result %}
+<div class="card">
+  <h2>Result <span class="pill {{ result.risk }}">{{ result.risk }} RISK</span></h2>
+  <p><b>Fraud probability:</b> {{ '%.1f'|format(result.fraud_probability * 100) }}%<br>
+     <b>Decision:</b> {{ result.decision }}<br>
+     <b>Charged vs quote:</b> {{ result.ratio }}x</p>
+  <p><b>Why:</b></p>
+  <ul>{% for r in result.reasons %}<li>{{ r }}</li>{% endfor %}</ul>
+  <p class="muted">Saved as record #{{ result.saved_id }}. An analyst can confirm it on the History page.</p>
+</div>
+{% endif %}
+{% endblock %}

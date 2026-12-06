@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="card">
+  <h2>Application log (latest 60 lines, newest first)</h2>
+  <p class="muted">Events, model scores, validation errors and exceptions. No personal data is logged.</p>
+  <pre>{% for l in lines %}{{ l }}
+{% else %}No log lines yet.{% endfor %}</pre>
+</div>
+{% endblock %}

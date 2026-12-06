@@ -1,0 +1,79 @@
+{
+  "split": {
+    "train_rows": 4070,
+    "train_fraud": 49,
+    "test_rows": 1018,
+    "test_fraud": 10,
+    "test_period_start": "2026-07-17 22:00:00"
+  },
+  "results": [
+    {
+      "model": "Rule: amount > 1.2 x quote",
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "precision_at_10": 1.0,
+      "precision@0.5": 1.0,
+      "recall@0.5": 1.0
+    },
+    {
+      "model": "Baseline: LogReg (amount only)",
+      "pr_auc": 0.2929,
+      "roc_auc": 0.9406,
+      "precision_at_10": 0.2,
+      "precision@0.5": 0.066,
+      "recall@0.5": 0.7
+    },
+    {
+      "model": "MAIN: Gradient Boosting (all features)",
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "precision_at_10": 1.0,
+      "precision@0.5": 1.0,
+      "recall@0.5": 1.0
+    },
+    {
+      "model": "Ablation A: GBM without quote features",
+      "pr_auc": 1.0,
+      "roc_auc": 1.0,
+      "precision_at_10": 1.0,
+      "precision@0.5": 1.0,
+      "recall@0.5": 1.0
+    },
+    {
+      "model": "Ablation B: GBM without ANY price reference",
+      "pr_auc": 0.2014,
+      "roc_auc": 0.9159,
+      "precision_at_10": 0.2,
+      "precision@0.5": 0.0938,
+      "recall@0.5": 0.3
+    }
+  ],
+  "cv_pr_auc_mean": 1.0,
+  "cv_pr_auc_std": 0.0,
+  "top_features": [
+    [
+      "amount_ratio",
+      0.9902
+    ],
+    [
+      "amount_pkr",
+      0.0
+    ],
+    [
+      "quoted_price_pkr",
+      0.0
+    ],
+    [
+      "amount_minus_quote",
+      0.0
+    ],
+    [
+      "amount_vs_service_max",
+      0.0
+    ],
+    [
+      "over_service_max",
+      0.0
+    ]
+  ]
+}

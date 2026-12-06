@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="card">
+  <h2>Model evaluation (held-out, time-based)</h2>
+  {% if not m %}<p>Run <code>python src/train.py</code> first.</p>{% else %}
+  <p class="muted">Trained on {{ m.split.train_rows }} older payments ({{ m.split.train_fraud }} fraud). Tested on the newest
+     {{ m.split.test_rows }} payments ({{ m.split.test_fraud }} fraud, from {{ m.split.test_period_start }}).
+     5-fold CV PR-AUC: {{ m.cv_pr_auc_mean }} &plusmn; {{ m.cv_pr_auc_std }}.</p>
+  <div class="scroll"><table>
+    <tr><th>Model</th><th>PR-AUC</th><th>ROC-AUC</th><th>Precision@10</th><th>Precision@0.5</th><th>Recall@0.5</th></tr>
+    {% for r in m.results %}<tr><td>{{ r.model }}</td><td>{{ r.pr_auc }}</td><td>{{ r.roc_auc }}</td>
+      <td>{{ r.precision_at_10 }}</td><td>{{ r['precision@0.5'] }}</td><td>{{ r['recall@0.5'] }}</td></tr>{% endfor %}
+  </table></div>
+  <p class="muted"><b>Honest note:</b> in this synthetic data, fraud is mostly "charged much more than the quote", so a simple
+     rule also scores perfectly. The model's value shows when that signal is weaker (Ablation B).</p>
+  <img src="{{ url_for('static', filename='pr_curve.png') }}" alt="Precision-recall curve" style="max-width:100%">
+  {% endif %}
+</div>
+{% endblock %}

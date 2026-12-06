@@ -1,0 +1,8 @@
+2026-12-05 22:14:19,616 | INFO | sahulat.predictor | model loaded from fraud_model.joblib
+2026-12-05 22:14:19,686 | INFO | sahulat.predictor | scored ref=DEMO-FRAUD service=S003 amount=7500 ratio=5.00 prob=1.000 risk=HIGH
+2026-12-05 22:14:19,687 | INFO | sahulat.db | saved prediction id=1
+2026-12-05 22:14:19,706 | INFO | sahulat.predictor | scored ref=DEMO-OK service=S003 amount=1500 ratio=1.00 prob=0.000 risk=LOW
+2026-12-05 22:14:19,706 | INFO | sahulat.db | saved prediction id=2
+2026-12-05 22:14:19,718 | WARNING | sahulat.app | validation failed: Amount and quoted price must be greater than zero.
+2026-12-05 22:14:25,849 | INFO | sahulat.predictor | model loaded from fraud_model.joblib
+2026-12-05 22:14:25,932 | INFO | sahulat.predictor | scored ref=DEMO-FRAUD service=S003 amount=7500 ratio=5.00 prob=1.000 risk=HIGH

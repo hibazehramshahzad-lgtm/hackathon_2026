@@ -1,0 +1,55 @@
+2026-12-05 22:14:12,416 | INFO | sahulat.train | loaded 5088 payments, 59 fraud (1.16%)
+2026-12-05 22:14:12,416 | INFO | sahulat.train | train=4070 (fraud 49) | test=1018 (fraud 10) | test starts 2026-07-17 22:00:00
+2026-12-05 22:14:12,430 | INFO | sahulat.train | eval {'model': 'Rule: amount > 1.2 x quote', 'pr_auc': 1.0, 'roc_auc': 1.0, 'precision_at_10': 1.0, 'precision@0.5': 1.0, 'recall@0.5': 1.0}
+2026-12-05 22:14:12,451 | INFO | sahulat.train | eval {'model': 'Baseline: LogReg (amount only)', 'pr_auc': 0.2929, 'roc_auc': 0.9406, 'precision_at_10': 0.2, 'precision@0.5': 0.066, 'recall@0.5': 0.7}
+2026-12-05 22:14:12,699 | INFO | sahulat.train | eval {'model': 'MAIN: Gradient Boosting (all features)', 'pr_auc': 1.0, 'roc_auc': 1.0, 'precision_at_10': 1.0, 'precision@0.5': 1.0, 'recall@0.5': 1.0}
+2026-12-05 22:14:12,944 | INFO | sahulat.train | eval {'model': 'Ablation A: GBM without quote features', 'pr_auc': 1.0, 'roc_auc': 1.0, 'precision_at_10': 1.0, 'precision@0.5': 1.0, 'recall@0.5': 1.0}
+2026-12-05 22:14:13,111 | INFO | sahulat.train | eval {'model': 'Ablation B: GBM without ANY price reference', 'pr_auc': 0.2014, 'roc_auc': 0.9159, 'precision_at_10': 0.2, 'precision@0.5': 0.0938, 'recall@0.5': 0.3}
+2026-12-05 22:14:14,510 | INFO | sahulat.train | 5-fold CV PR-AUC: [1. 1. 1. 1. 1.]
+2026-12-05 22:14:15,378 | INFO | sahulat.train | top features: [('amount_ratio', 0.9902), ('amount_pkr', 0.0), ('quoted_price_pkr', 0.0), ('amount_minus_quote', 0.0), ('amount_vs_service_max', 0.0), ('over_service_max', 0.0)]
+2026-12-05 22:14:15,569 | INFO | sahulat.train | saved model -> /home/claude/sahulat_fraud/models/fraud_model.joblib and metrics -> /home/claude/sahulat_fraud/models/metrics.json
+2026-12-05 22:14:19,616 | INFO | sahulat.predictor | model loaded from fraud_model.joblib
+2026-12-05 22:14:19,686 | INFO | sahulat.predictor | scored ref=DEMO-FRAUD service=S003 amount=7500 ratio=5.00 prob=1.000 risk=HIGH
+2026-12-05 22:14:19,687 | INFO | sahulat.db | saved prediction id=1
+2026-12-05 22:14:19,706 | INFO | sahulat.predictor | scored ref=DEMO-OK service=S003 amount=1500 ratio=1.00 prob=0.000 risk=LOW
+2026-12-05 22:14:19,706 | INFO | sahulat.db | saved prediction id=2
+2026-12-05 22:14:19,718 | WARNING | sahulat.app | validation failed: Amount and quoted price must be greater than zero.
+2026-12-05 22:14:25,849 | INFO | sahulat.predictor | model loaded from fraud_model.joblib
+2026-12-05 22:14:25,932 | INFO | sahulat.predictor | scored ref=DEMO-FRAUD service=S003 amount=7500 ratio=5.00 prob=1.000 risk=HIGH
+2026-12-05 22:14:25,932 | INFO | sahulat.db | saved prediction id=3
+2026-12-05 22:14:39,128 | INFO | sahulat.predictor | model loaded from fraud_model.joblib
+2026-12-05 22:14:39,145 | INFO | sahulat.predictor | scored ref=T service=S003 amount=1500 ratio=1.00 prob=0.000 risk=LOW
+2026-12-05 22:14:39,156 | INFO | sahulat.predictor | scored ref=T service=S003 amount=7500 ratio=5.00 prob=1.000 risk=HIGH
+2026-12-05 22:14:39,170 | INFO | sahulat.predictor | scored ref=T service=S012 amount=100 ratio=1.00 prob=0.000 risk=LOW
+2026-12-05 22:14:39,180 | INFO | sahulat.predictor | scored ref=T service=S012 amount=9000 ratio=9.00 prob=1.000 risk=HIGH
+2026-12-05 22:14:39,195 | INFO | sahulat.predictor | scored ref=T service=S003 amount=1500 ratio=1.00 prob=0.000 risk=LOW
+2026-12-05 22:14:39,196 | INFO | sahulat.db | saved prediction id=1
+2026-12-05 22:14:39,197 | INFO | sahulat.db | analyst label id=1 -> legit
+2026-12-05 22:14:40,233 | INFO | sahulat.predictor | model loaded from fraud_model.joblib
+2026-12-05 22:14:40,250 | INFO | sahulat.predictor | scored ref=T service=S003 amount=1500 ratio=1.00 prob=0.000 risk=LOW
+2026-12-05 22:14:40,251 | INFO | sahulat.db | saved prediction id=1
+2026-12-05 22:14:40,589 | WARNING | sahulat.app | validation failed: Amount and quoted price must be greater than zero.
+2026-12-05 22:14:40,604 | INFO | sahulat.predictor | scored ref=T service=S003 amount=1500 ratio=1.00 prob=0.000 risk=LOW
+2026-12-05 22:15:26,596 | INFO | sahulat.train | loaded 5088 payments, 59 fraud (1.16%)
+2026-12-05 22:15:26,596 | INFO | sahulat.train | train=4070 (fraud 49) | test=1018 (fraud 10) | test starts 2026-07-17 22:00:00
+2026-12-05 22:15:26,616 | INFO | sahulat.train | eval {'model': 'Rule: amount > 1.2 x quote', 'pr_auc': 1.0, 'roc_auc': 1.0, 'precision_at_10': 1.0, 'precision@0.5': 1.0, 'recall@0.5': 1.0}
+2026-12-05 22:15:26,638 | INFO | sahulat.train | eval {'model': 'Baseline: LogReg (amount only)', 'pr_auc': 0.2929, 'roc_auc': 0.9406, 'precision_at_10': 0.2, 'precision@0.5': 0.066, 'recall@0.5': 0.7}
+2026-12-05 22:15:26,931 | INFO | sahulat.train | eval {'model': 'MAIN: Gradient Boosting (all features)', 'pr_auc': 1.0, 'roc_auc': 1.0, 'precision_at_10': 1.0, 'precision@0.5': 1.0, 'recall@0.5': 1.0}
+2026-12-05 22:15:27,238 | INFO | sahulat.train | eval {'model': 'Ablation A: GBM without quote features', 'pr_auc': 1.0, 'roc_auc': 1.0, 'precision_at_10': 1.0, 'precision@0.5': 1.0, 'recall@0.5': 1.0}
+2026-12-05 22:15:27,454 | INFO | sahulat.train | eval {'model': 'Ablation B: GBM without ANY price reference', 'pr_auc': 0.2014, 'roc_auc': 0.9159, 'precision_at_10': 0.2, 'precision@0.5': 0.0938, 'recall@0.5': 0.3}
+2026-12-05 22:15:29,133 | INFO | sahulat.train | 5-fold CV PR-AUC: [1. 1. 1. 1. 1.]
+2026-12-05 22:15:30,238 | INFO | sahulat.train | top features: [('amount_ratio', 0.9902), ('amount_pkr', 0.0), ('quoted_price_pkr', 0.0), ('amount_minus_quote', 0.0), ('amount_vs_service_max', 0.0), ('over_service_max', 0.0)]
+2026-12-05 22:15:30,545 | INFO | sahulat.train | saved model -> /home/claude/sahulat_fraud/models/fraud_model.joblib and metrics -> /home/claude/sahulat_fraud/models/metrics.json
+2026-12-05 22:15:32,477 | INFO | sahulat.predictor | model loaded from fraud_model.joblib
+2026-12-05 22:15:32,497 | INFO | sahulat.predictor | scored ref=T service=S003 amount=1500 ratio=1.00 prob=0.000 risk=LOW
+2026-12-05 22:15:32,507 | INFO | sahulat.predictor | scored ref=T service=S003 amount=7500 ratio=5.00 prob=1.000 risk=HIGH
+2026-12-05 22:15:32,521 | INFO | sahulat.predictor | scored ref=T service=S012 amount=100 ratio=1.00 prob=0.000 risk=LOW
+2026-12-05 22:15:32,530 | INFO | sahulat.predictor | scored ref=T service=S012 amount=9000 ratio=9.00 prob=1.000 risk=HIGH
+2026-12-05 22:15:32,541 | INFO | sahulat.predictor | scored ref=T service=S003 amount=1500 ratio=1.00 prob=0.000 risk=LOW
+2026-12-05 22:15:32,541 | INFO | sahulat.db | saved prediction id=1
+2026-12-05 22:15:32,543 | INFO | sahulat.db | analyst label id=1 -> legit
+2026-12-05 22:15:33,583 | INFO | sahulat.predictor | model loaded from fraud_model.joblib
+2026-12-05 22:15:33,602 | INFO | sahulat.predictor | scored ref=T service=S003 amount=1500 ratio=1.00 prob=0.000 risk=LOW
+2026-12-05 22:15:33,602 | INFO | sahulat.db | saved prediction id=1
+2026-12-05 22:15:33,950 | WARNING | sahulat.app | validation failed: Amount and quoted price must be greater than zero.
+2026-12-05 22:15:33,960 | INFO | sahulat.predictor | scored ref=T service=S003 amount=1500 ratio=1.00 prob=0.000 risk=LOW

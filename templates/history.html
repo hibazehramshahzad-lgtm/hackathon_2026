@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="card">
+  <h2>Prediction history ({{ total }} saved)</h2>
+  <p class="muted">Stored in SQLite, so it is still here after restarting the app. Analysts can confirm each case (human-in-the-loop).</p>
+  {% if not rows %}<p>No checks yet. Go to "Check payment".</p>{% else %}
+  <div class="scroll"><table>
+    <tr><th>#</th><th>Time</th><th>Ref</th><th>Service</th><th>Quote</th><th>Charged</th><th>Fraud %</th><th>Risk</th><th>Analyst</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.id }}</td><td>{{ r.created_at }}</td><td>{{ r.booking_ref or '-' }}</td><td>{{ r.service_id }}</td>
+      <td>{{ '%.0f'|format(r.quoted_price_pkr) }}</td><td>{{ '%.0f'|format(r.amount_pkr) }}</td>
+      <td>{{ '%.1f'|format(r.fraud_probability * 100) }}</td>
+      <td><span class="pill {{ r.risk }}">{{ r.risk }}</span></td>
+      <td>{% if r.analyst_label %}{{ r.analyst_label }}{% else %}
+        <form class="inline" method="post" action="{{ url_for('review', pred_id=r.id) }}">
+          <button name="label" value="fraud">Fraud</button> <button name="label" value="legit">Legit</button>
+        </form>{% endif %}</td>
+    </tr>{% endfor %}
+  </table></div>{% endif %}
+</div>
+{% endblock %}

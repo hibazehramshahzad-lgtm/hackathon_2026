@@ -1,0 +1,22 @@
+flowchart LR
+  subgraph TRAIN["Offline training (src/train.py)"]
+    D1[("payments.csv\nbookings.csv\nservices.csv")] --> F1["features.py\nmake_features()"]
+    F1 --> M1["Gradient Boosting\n+ time-based evaluation"]
+    M1 --> MD[("fraud_model.joblib\nmetrics.json")]
+  end
+  subgraph LIVE["Live app (Flask, src/app.py)"]
+    U["Analyst in browser\nCheck / History / Metrics / Logs"] -->|payment details| V["predictor.validate()\ninput checks"]
+    V -->|valid| F2["features.py\nmake_features()"]
+    F2 --> P["predictor.score_payment()\nprobability + risk band"]
+    MD --> P
+    P --> DEC{"Decision"}
+    DEC -->|"LOW"| A["APPROVE"]
+    DEC -->|"MEDIUM"| R["REVIEW"]
+    DEC -->|"HIGH"| H["HOLD to analyst"]
+    P --> DB[("SQLite\nsahulat.db")]
+    U -->|"Fraud / Legit label"| DB
+    V -->|error| E["Clear message to user"]
+  end
+  V -.-> LOG[["logs/app.log\nno personal data"]]
+  P -.-> LOG
+  DB -.-> LOG
